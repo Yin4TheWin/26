@@ -1,0 +1,9 @@
+{
+  "chat.disableAIFeatures": true,
+  "editor.inlineSuggest.enabled": false,
+  "github.copilot.enable": {
+    "*": false
+  },
+  "geminicodeassist.enable": false,
+  "geminicodeassist.inlineSuggestions.enableAuto": false
+}
