@@ -1,13 +1,13 @@
 from pathlib import Path
 
-def get_str_lines(str_path: str) -> list[str]:   
-    return Path(str_path).read_text(encoding="utf-8").splitlines()
+def get_str_lines(path: str | Path) -> list[str]:
+    return Path(path).read_text(encoding="utf-8").splitlines()
 
-def get_int_lines(str_path: str) -> list[int]:   
-    return [int(x) for x in get_str_lines(str_path)]
+def get_int_lines(path: str | Path) -> list[int]:
+    return [int(x) for x in get_str_lines(path)]
 
-def get_str_grid(str_path: str) -> list[list[str]]:   
-    return [list(line) for line in get_str_lines(str_path)]
+def get_str_grid(path: str | Path) -> list[list[str]]:
+    return [list(line) for line in get_str_lines(path)]
 
-def get_int_grid(str_path: str) -> list[list[int]]:
-    return [[int(x) for x in line] for line in get_str_grid(str_path)]
+def get_int_grid(path: str | Path) -> list[list[int]]:
+    return [[int(x) for x in line] for line in get_str_grid(path)]
