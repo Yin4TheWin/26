@@ -1,6 +1,6 @@
 from pathlib import Path
 
-def get_raw_text(path: str | Path) -> list[str]:
+def get_raw_text(path: str | Path) -> str:
     return Path(path).read_text(encoding="utf-8").rstrip();
 
 def get_str_lines(path: str | Path) -> list[str]:
