@@ -1,6 +1,6 @@
 from collections import Counter
 from pathlib import Path
-from common.input_reader import get_str_lines
+from common.input_reader import get_str_lines, get_raw_text
 import sys
 
 # toggle debug mode
@@ -33,3 +33,7 @@ def find_min_instruction(barcode):
     return len(barcode)
 
 print(sum(map(lambda barcode: find_min_instruction(barcode), barcodes)))
+
+# follow up: What is the fewest number of instructions required to reprint the single giant barcode?
+long_barcode = get_raw_text(INPUT_FILE).replace("\n", "")
+print(find_min_instruction(long_barcode))
