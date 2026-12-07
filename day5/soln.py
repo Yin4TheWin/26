@@ -1,4 +1,4 @@
-from collections import Counter
+from collections import deque
 from pathlib import Path
 from common.input_reader import get_raw_text
 import sys
@@ -70,3 +70,19 @@ for inst1 in inputs:
             reachable.add(n3)
 
 print(sum(reachable))
+
+# FOLLOW UP: What is the sum of every number reachable in any number of button presses? (<= 4 digits)
+
+# BFS on possible button presses
+next_nums = deque([0])
+visited = set()
+
+while next_nums:
+    num = next_nums.popleft()
+    for inst in inputs:
+        next_num = apply_instruction(inst, num)
+        if next_num not in visited and next_num < 10000:
+            visited.add(next_num)
+            next_nums.append(next_num)
+
+print(sum(visited))
