@@ -1,7 +1,10 @@
 from collections import defaultdict
-from heapq import heapify, heappop, heappush, heappushpop
 from pathlib import Path
 from common.input_reader import get_str_lines
+
+# toggle debug mode
+debug = len(sys.argv) > 1
+file_name = "testing.txt" if debug else "input.txt"
 
 INPUT_FILE = Path(__file__).with_name("input.txt")
 
@@ -77,4 +80,39 @@ def solve(node):
 for node in all_coords:
      known_coords[node] = solve(node)
 
-print(solve("SHOVEL"))
+print(known_coords["SHOVEL"])
+
+# Follow up: where is the X?
+
+# prints all instruction strings for a node
+def find_instructions_for(node):
+    for line in get_str_lines(INPUT_FILE):
+    # assume all input is valid
+        if " is at " in line:
+            node1, _ = parse_at(line)
+            if node1 == node:
+                print(line)
+        elif " is between " in line:
+            node1, node2, node3 = parse_between(line)
+            if node1 == node or node2 == node or node3 == node:
+                print(line)
+        else:
+            node1, _, node2 = parse_from(line)
+            if node1 == node or node2 == node:
+                print(line)
+
+'''
+Notes:
+X is between VHMPWK and JKFRJW
+NGSRPC is between JKFRJW and VHMPWK
+^^ implies X = NGRPC 
+
+NGSRPC is +94,+163 from WDMHW
+CTG is +94,+163 from WDMHW
+^^ implies NGSRPC = CTG = X
+
+let's dedupe the inputs before continuing.
+
+'''
+find_instructions_for("PPB")
+print(solve("KRWMH"))
