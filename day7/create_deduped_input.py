@@ -83,13 +83,13 @@ def simplify_instructions(input_lines, known_coords):
         else:
             coord_to_canonical[pos] = node
 
-    # step 2: merge nodes with identical 'from' rules
+    # step 2: merge nodes with identical 'from' rules. eg A is +1/-1 from B, C is +1/-1 from B
     while True:
         # should break once no merges happen in one cycle
         merge_occurred = False
         if not merge_occurred:
             break
-    # step 3: merge nodes with identical 'between' rules
+    # step 3: merge nodes with identical 'between' rules. eg A is between B and C, D is between B and C
     while True:
         # should break once no merges happen in one cycle
         merge_occurred = False
